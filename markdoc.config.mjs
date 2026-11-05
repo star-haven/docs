@@ -24,14 +24,17 @@ export default defineMarkdocConfig({
   nodes: {
     // Markdoc's list doesn't wait for its items, so a code block in a list item,
     // which Shiki highlights asynchronously, would leave the list with no children.
+    // It stays synchronous otherwise, because Astro collects a page's headings
+    // for its table of contents with a synchronous transform.
     list: {
       ...Markdoc.nodes.list,
-      async transform(node, config) {
-        return new Markdoc.Tag(
-          node.attributes.ordered ? "ol" : "ul",
-          node.transformAttributes(config),
-          await node.transformChildren(config),
-        );
+      transform(node, config) {
+        const name = node.attributes.ordered ? "ol" : "ul";
+        const attributes = node.transformAttributes(config);
+        const children = node.transformChildren(config);
+        return children instanceof Promise
+          ? children.then((items) => new Markdoc.Tag(name, attributes, items))
+          : new Markdoc.Tag(name, attributes, children);
       },
     },
   },
