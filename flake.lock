@@ -19,10 +19,10 @@
     "papermario-dx": {
       "flake": false,
       "locked": {
-        "lastModified": 1797438139,
-        "narHash": "sha256-DVEJ03jZbR4djCPe2ckX8ug6qDtwdXvmu95kcZQkGzo=",
+        "lastModified": 1797460429,
+        "narHash": "sha256-ost8T+pVCPiS0Gb6IMrn2I7yvdv8TlmtGJgQW4gdZXA=",
         "ref": "main",
-        "rev": "bb0bc61dd46685db0b8cb4a5b01b7e574a66069e",
+        "rev": "11525f60a95d1dc8648e3e4a6258087228f654a0",
         "shallow": true,
         "type": "git",
         "url": "https://knot.starhaven.dev/did:plc:dfsxnyhzxwqpmykryrjtjabz"
